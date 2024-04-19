@@ -554,19 +554,7 @@
 
     sput-boolean v0, Lmb/c;->D:Z
 
-    const-string v0, "ro.product.mod_device"
-
-    const-string v1, ""
-
-    invoke-static {v0, v1}, Lzd/f;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "_global"
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v0
+    const/4 v0, 0x1
 
     sput-boolean v0, Lmb/c;->E:Z
 
