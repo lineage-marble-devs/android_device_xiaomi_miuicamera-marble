@@ -27,9 +27,11 @@
 .method public final zza(Z)Lcom/google/android/gms/internal/mlkit_common/zzpg;
     .locals 1
 
-    const/4 p1, 0x1
+    const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/google/android/gms/internal/mlkit_common/zzoy;->zzb:Z
+
+    const/4 p1, 0x1
 
     iget-byte v0, p0, Lcom/google/android/gms/internal/mlkit_common/zzoy;->zzd:B
 

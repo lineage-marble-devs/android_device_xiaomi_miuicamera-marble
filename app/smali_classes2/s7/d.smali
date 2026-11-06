@@ -20,7 +20,7 @@
 
 .field public static c:Z = false
 
-.field public static d:Z = true
+.field public static d:Z = false
 
 .field public static e:Z
 
@@ -575,12 +575,6 @@
     const v2, 0x7f050042
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getBoolean(I)Z
-
-    move-result v2
-
-    const-string v3, "camera.camera_statistic"
-
-    invoke-static {v3, v2}, Lmiuix/core/util/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v2
 

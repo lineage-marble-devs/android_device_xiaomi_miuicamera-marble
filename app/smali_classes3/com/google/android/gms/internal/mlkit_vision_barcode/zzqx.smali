@@ -27,9 +27,11 @@
 .method public final zza(Z)Lcom/google/android/gms/internal/mlkit_vision_barcode/zzrc;
     .locals 1
 
-    const/4 p1, 0x1
+    const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/google/android/gms/internal/mlkit_vision_barcode/zzqx;->zzb:Z
+
+    const/4 p1, 0x1
 
     iget-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_barcode/zzqx;->zzd:B
 

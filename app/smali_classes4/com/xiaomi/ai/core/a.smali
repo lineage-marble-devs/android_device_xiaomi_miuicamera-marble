@@ -363,7 +363,7 @@
 
     const-string v0, "track.enable"
 
-    invoke-virtual {p0, v0, v3}, Lcom/xiaomi/ai/core/a;->o(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v0, v1}, Lcom/xiaomi/ai/core/a;->o(Ljava/lang/String;Z)V
 
     const-string v0, "track.max_track_data_size"
 

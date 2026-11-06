@@ -129,65 +129,6 @@
 
     invoke-virtual {v0, v2}, Landroid/app/job/JobScheduler;->cancel(I)V
 
-    new-instance v3, Landroid/content/ComponentName;
-
-    const-class v4, Lcom/android/camera/statistic/SettingUploadJobService;
-
-    invoke-direct {v3, p0, v4}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    new-instance p0, Landroid/app/job/JobInfo$Builder;
-
-    invoke-direct {p0, v2, v3}, Landroid/app/job/JobInfo$Builder;-><init>(ILandroid/content/ComponentName;)V
-
-    const/4 v3, 0x2
-
-    invoke-virtual {p0, v3}, Landroid/app/job/JobInfo$Builder;->setRequiredNetworkType(I)Landroid/app/job/JobInfo$Builder;
-
-    move-result-object p0
-
-    const-wide/32 v3, 0x5265c00
-
-    invoke-virtual {p0, v3, v4}, Landroid/app/job/JobInfo$Builder;->setMinimumLatency(J)Landroid/app/job/JobInfo$Builder;
-
-    move-result-object p0
-
-    const/4 v3, 0x1
-
-    invoke-virtual {p0, v3}, Landroid/app/job/JobInfo$Builder;->setPersisted(Z)Landroid/app/job/JobInfo$Builder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/app/job/JobInfo$Builder;->build()Landroid/app/job/JobInfo;
-
-    move-result-object p0
-
-    invoke-virtual {v0, p0}, Landroid/app/job/JobScheduler;->schedule(Landroid/app/job/JobInfo;)I
-
-    move-result p0
-
-    if-gtz p0, :cond_1
-
-    sget-object p0, Lcom/android/camera/statistic/SettingUploadJobService;->a:Ljava/lang/String;
-
-    new-array v0, v3, [Ljava/lang/Object;
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    aput-object v2, v0, v1
-
-    const-string v2, "scheduleJob failed: job id is %s"
-
-    invoke-static {v2, v0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v0
-
-    new-array v1, v1, [Ljava/lang/Object;
-
-    invoke-static {p0, v0, v1}, Lcom/android/camera/log/Log;->w(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    :cond_1
     return-void
 .end method
 

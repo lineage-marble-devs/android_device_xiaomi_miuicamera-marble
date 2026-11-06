@@ -89,7 +89,7 @@
         <meta-data android:name="miui.dynamic_dpi_relaunch" android:value="true"/>
         <meta-data android:name="miui.screenOrientation" android:value="1.sensor,2.portrait,3.fullSensor"/>
         <service android:exported="false" android:name="com.android.camera.snap.SnapService"/>
-        <service android:name="com.android.camera.statistic.SettingUploadJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:enabled="false" android:name="com.android.camera.statistic.SettingUploadJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <receiver android:exported="true" android:name="com.android.camera.snap.SnapKeyReceiver" android:permission="com.xiaomi.camera.AUX_CONTROL">
             <intent-filter>
                 <action android:name="miui.intent.action.CAMERA_KEY_BUTTON"/>
