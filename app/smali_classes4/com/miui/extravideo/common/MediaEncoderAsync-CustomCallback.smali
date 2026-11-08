@@ -177,11 +177,9 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, p2}, Landroid/media/MediaCodec;->getInputBuffer(I)Ljava/nio/ByteBuffer;
+    invoke-virtual {v0, p2}, Landroid/media/MediaCodec;->getInputImage(I)Landroid/media/Image;
 
     move-result-object v0
-
-    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/Buffer;
 
     iget-object v1, p0, Lcom/miui/extravideo/common/MediaEncoderAsync$CustomCallback;->this$0:Lcom/miui/extravideo/common/MediaEncoderAsync;
 
@@ -191,7 +189,7 @@
 
     iget-object v1, v1, Lcom/miui/extravideo/interpolation/EncodeBufferHolder;->data:[B
 
-    invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->put([B)Ljava/nio/ByteBuffer;
+    invoke-static {v0, v1}, Lcom/miui/extravideo/common/MediaImageUtils;->writeNv12(Landroid/media/Image;[B)V
 
     iget-object v0, p0, Lcom/miui/extravideo/common/MediaEncoderAsync$CustomCallback;->this$0:Lcom/miui/extravideo/common/MediaEncoderAsync;
 

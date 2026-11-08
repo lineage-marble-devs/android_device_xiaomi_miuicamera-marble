@@ -18,7 +18,7 @@
 .method public abstract isEncoderStopped()Z
 .end method
 
-.method public abstract onDecodeBuffer(Ljava/nio/ByteBuffer;Landroid/media/MediaCodec$BufferInfo;)V
+.method public abstract onDecodeImage(Landroid/media/Image;)V
 .end method
 
 .method public abstract onDecodeStop(Z)V

@@ -22,8 +22,6 @@
 
 .field private mDecodeIndex:I
 
-.field private mEncodeBuffer:[B
-
 .field private final mHeight:I
 
 .field private final mMediaInterpolator:Lcom/miui/extravideo/interpolation/MediaInterpolator;
@@ -73,38 +71,6 @@
 
     iput-object v0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mMediaInterpolator:Lcom/miui/extravideo/interpolation/MediaInterpolator;
 
-    return-void
-.end method
-
-.method private initEncodeBuffer(Landroid/media/MediaCodec$BufferInfo;)V
-    .locals 2
-
-    iget-object v0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mEncodeBuffer:[B
-
-    if-eqz v0, :cond_0
-
-    array-length v0, v0
-
-    iget v1, p1, Landroid/media/MediaCodec$BufferInfo;->size:I
-
-    if-eq v0, v1, :cond_0
-
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mEncodeBuffer:[B
-
-    :cond_0
-    iget-object v0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mEncodeBuffer:[B
-
-    if-nez v0, :cond_1
-
-    iget p1, p1, Landroid/media/MediaCodec$BufferInfo;->size:I
-
-    new-array p1, p1, [B
-
-    iput-object p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mEncodeBuffer:[B
-
-    :cond_1
     return-void
 .end method
 
@@ -195,40 +161,14 @@
     return p0
 .end method
 
-.method public onDecodeBuffer(Ljava/nio/ByteBuffer;Landroid/media/MediaCodec$BufferInfo;)V
-    .locals 4
-
-    invoke-direct {p0, p2}, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->initEncodeBuffer(Landroid/media/MediaCodec$BufferInfo;)V
+.method public onDecodeImage(Landroid/media/Image;)V
+    .locals 5
 
     invoke-direct {p0}, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->initYuvBuffer()V
 
-    iget-object p2, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mEncodeBuffer:[B
+    iget-object v0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mYuvBuffer:[B
 
-    invoke-virtual {p1, p2}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
-
-    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/Buffer;
-
-    iget-object p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mEncodeBuffer:[B
-
-    array-length p2, p1
-
-    if-lez p2, :cond_5
-
-    iget-object p2, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mYuvBuffer:[B
-
-    iget-object v0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mMediaParamsHolder:Lcom/miui/extravideo/common/MediaParamsHolder;
-
-    iget-object v1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->this$0:Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp;
-
-    invoke-static {v1}, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp;->access$400(Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp;)Lcom/miui/extravideo/common/MediaDecoderAsync;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lcom/miui/extravideo/common/MediaDecoderAsync;->getColorFormat()I
-
-    move-result v1
-
-    invoke-static {p1, p2, v0, v1}, Lcom/miui/extravideo/common/MediaColorConvertUtils;->convertDecodeColorToEncode([B[BLcom/miui/extravideo/common/MediaParamsHolder;I)V
+    invoke-static {p1, v0}, Lcom/miui/extravideo/common/MediaImageUtils;->readNv12(Landroid/media/Image;[B)V
 
     iget-object p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->this$0:Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp;
 
@@ -236,7 +176,7 @@
 
     move-result p1
 
-    const/4 p2, 0x1
+    const/4 v4, 0x1
 
     if-eqz p1, :cond_1
 
@@ -298,7 +238,7 @@
 
     move-result-object v2
 
-    aput-object v2, v1, p2
+    aput-object v2, v1, v4
 
     iget v2, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mWidth:I
 
@@ -398,13 +338,13 @@
 
     iget p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mDecodeIndex:I
 
-    add-int/2addr p1, p2
+    add-int/2addr p1, v4
 
     iput p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mDecodeIndex:I
 
     iget p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mRepresentativeIndex:I
 
-    add-int/2addr p1, p2
+    add-int/2addr p1, v4
 
     iput p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mRepresentativeIndex:I
 
@@ -435,7 +375,7 @@
 
     iget p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mDecodeIndex:I
 
-    add-int/2addr p1, p2
+    add-int/2addr p1, v4
 
     iput p1, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mDecodeIndex:I
 
@@ -484,11 +424,11 @@
 
     move-result v0
 
-    sub-int/2addr v0, p2
+    sub-int/2addr v0, v4
 
     if-ne p1, v0, :cond_5
 
-    iput-boolean p2, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mBeginInterpolator:Z
+    iput-boolean v4, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mBeginInterpolator:Z
 
     :cond_5
     return-void
@@ -550,10 +490,6 @@
 
 .method public onOutputFormatChange(Landroid/media/MediaFormat;)V
     .locals 0
-
-    iget-object p0, p0, Lcom/miui/extravideo/interpolation/VideoInterpolatorAsyncImp$DecodeUpdateListener;->mMediaParamsHolder:Lcom/miui/extravideo/common/MediaParamsHolder;
-
-    invoke-virtual {p0, p1}, Lcom/miui/extravideo/common/MediaParamsHolder;->setFormat(Landroid/media/MediaFormat;)V
 
     return-void
 .end method
