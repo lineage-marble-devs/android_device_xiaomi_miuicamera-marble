@@ -2470,7 +2470,7 @@
 
     if-eqz v1, :cond_6
 
-    const-string v4, "pref_scan_qrcode_key"
+    const-string v4, "pref_scan_qrcode_enabled_key"
 
     const v5, 0x7f05005e
 
@@ -3878,7 +3878,7 @@
 
     if-eqz v1, :cond_2
 
-    const-string v1, "pref_scan_qrcode_key"
+    const-string v1, "pref_scan_qrcode_enabled_key"
 
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 

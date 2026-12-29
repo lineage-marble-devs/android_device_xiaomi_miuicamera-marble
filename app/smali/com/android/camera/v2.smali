@@ -325,7 +325,7 @@
 
 .field public static final P0:Ljava/lang/String; = "pref_camera_first_cvtype_use_hint_shown_key"
 
-.field public static final P1:Ljava/lang/String; = "pref_scan_qrcode_key"
+.field public static final P1:Ljava/lang/String; = "pref_scan_qrcode_enabled_key"
 
 .field public static final P2:Ljava/lang/String; = "pref_capture_when_stable_key"
 
@@ -25823,12 +25823,6 @@
 
     if-nez v0, :cond_0
 
-    invoke-static {p0}, Lcom/android/camera/v2;->q5(Landroid/content/Context;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
     invoke-static {}, Lo0/b;->h()Lt0/g;
 
     move-result-object p0
@@ -25847,7 +25841,7 @@
 
     move-result v0
 
-    const-string v1, "pref_scan_qrcode_key"
+    const-string v1, "pref_scan_qrcode_enabled_key"
 
     invoke-virtual {p0, v1, v0}, Lcom/android/camera/data/data/g;->getBoolean(Ljava/lang/String;Z)Z
 

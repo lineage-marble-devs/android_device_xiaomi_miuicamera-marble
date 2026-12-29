@@ -276,7 +276,7 @@
 
     iget-object v0, p0, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->z:Landroidx/preference/PreferenceScreen;
 
-    const-string v1, "pref_scan_qrcode_key"
+    const-string v1, "pref_scan_qrcode_enabled_key"
 
     invoke-virtual {v0, v1}, Landroidx/preference/PreferenceGroup;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
 
@@ -293,53 +293,6 @@
     :cond_0
     invoke-virtual {v0, p0}, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$OnPreferenceClickListener;)V
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/android/camera/v2;->q5(Landroid/content/Context;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    iget-object v0, p0, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->y:Lz6/a;
-
-    iget-object v2, p0, Lcom/android/camera/fragment/settings/SmartGuideFragment;->Y:Landroidx/preference/CheckBoxPreference;
-
-    invoke-virtual {v2}, Landroidx/preference/TwoStatePreference;->isChecked()Z
-
-    move-result v2
-
-    invoke-virtual {v0, v1, v2}, Lz6/a;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    const-string v0, "SmartGuideFragment"
-
-    const-string v2, "disable QRCodeScan"
-
-    invoke-static {v0, v2}, Lcom/android/camera/log/Log;->v(Ljava/lang/String;Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->y:Lz6/a;
-
-    invoke-virtual {v0}, Lz6/a;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    const/4 v2, 0x0
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    iget-object p0, p0, Lcom/android/camera/fragment/settings/SmartGuideFragment;->Y:Landroidx/preference/CheckBoxPreference;
-
-    invoke-virtual {p0, v2}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
-
-    :cond_1
     return-void
 .end method
 
@@ -495,7 +448,7 @@
 
     iget-object v2, p0, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->z:Landroidx/preference/PreferenceScreen;
 
-    const-string v3, "pref_scan_qrcode_key"
+    const-string v3, "pref_scan_qrcode_enabled_key"
 
     const v4, 0x7f05005e
 
@@ -509,69 +462,6 @@
 
     :cond_5
     return-void
-.end method
-
-.method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .locals 3
-
-    invoke-virtual {p1}, Landroidx/preference/Preference;->getKey()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "pref_scan_qrcode_key"
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->y:Lz6/a;
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v0, v1, v2}, Lz6/a;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    invoke-virtual {v0, p2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/android/camera/v2;->q5(Landroid/content/Context;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    const-string p1, "SmartGuideFragment"
-
-    const-string p2, "onPreferenceChange: showQRCodeDialogIfNeed"
-
-    invoke-static {p1, p2}, Lcom/android/camera/log/LogU;->i(Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Lcom/android/camera/fragment/settings/SmartGuideFragment;->Oi()Z
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    invoke-super {p0, p1, p2}, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    return p0
 .end method
 
 .method public onPreferenceClick(Landroidx/preference/Preference;)Z
@@ -609,13 +499,13 @@
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
 
-    const-string v0, "pref_scan_qrcode_key"
+    const-string v0, "pref_scan_qrcode_enabled_key"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_0
 
     const-string p0, "pref_camera_ocr_enabled"
 
@@ -623,28 +513,11 @@
 
     move-result p0
 
-    if-nez p0, :cond_0
+    if-eqz p0, :cond_0
 
-    goto :goto_0
-
-    :cond_0
     invoke-static {}, Ls7/a;->s2()V
 
-    goto :goto_0
-
-    :cond_1
-    invoke-virtual {p0}, Lcom/android/camera/fragment/settings/SmartGuideFragment;->Oi()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_2
-    :goto_0
+    :cond_0
     return v1
 .end method
 
