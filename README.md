@@ -25,5 +25,7 @@ methods are not known, what they do can only be seen from their callers.
 ## Libraries
 
 - `libcamera_algoup_jni.xiaomi.so` and `libcamera_mianode_jni.xiaomi.so` need
-  `libgui_shim_miuicamera.so`.
+  `libgui_shim_miuicamera.so`. They are changed to call `Surface::connect(int)`, so that
+  libgui supplies its own listener. `tools/patch-surface.py` does this to the libraries of
+  OS3.0.4.0.VMRMIXM.
 - `libmicampostproc_client.so` does not need `libhidltransport.so` any more.
