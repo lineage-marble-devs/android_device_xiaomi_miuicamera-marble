@@ -5231,6 +5231,10 @@
 
     invoke-virtual {p0}, Lcom/android/camera/fragment/FragmentBottomPopupTips;->oj()V
 
+    iget-object v0, p0, Lcom/android/camera/fragment/FragmentBottomPopupTips;->h:Landroid/widget/ImageView;
+
+    invoke-static {v0, p1}, Lorg/lineageos/camera/QrCodeHint;->show(Landroid/view/View;Ljava/lang/String;)V
+
     invoke-static {}, Lmb/b;->q2()Lmb/b;
 
     move-result-object p0

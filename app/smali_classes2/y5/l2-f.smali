@@ -35,7 +35,7 @@
 
 # virtual methods
 .method public Ce(Ljava/lang/String;)V
-    .locals 4
+    .locals 2
 
     iget-object v0, p0, Ly5/l2$f;->a:Ly5/l2;
 
@@ -64,37 +64,7 @@
 
     invoke-virtual {p0}, Lcom/android/camera/ActivityBase;->ri()Z
 
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "com.xiaomi.scanner.receiver.senderbarcodescanner"
-
-    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    const/16 v1, 0x20
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    const-string v1, "com.xiaomi.scanner"
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    new-instance v2, Landroid/content/ComponentName;
-
-    const-string v3, "com.xiaomi.scanner.module.code.app.BarCodeScannerReceiver"
-
-    invoke-direct {v2, v1, v3}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-virtual {v0, v2}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
-
-    const-string v1, "result"
-
-    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->sendBroadcast(Landroid/content/Intent;)V
-
-    const/4 p1, 0x3
-
-    invoke-virtual {p0, p1}, Lcom/android/camera/ActivityBase;->Ej(I)V
+    invoke-static {p0, p1}, Lorg/lineageos/camera/QrCodeHint;->open(Lcom/android/camera/ActivityBase;Ljava/lang/String;)V
 
     invoke-static {}, Lba/p;->x()Ljava/util/Optional;
 

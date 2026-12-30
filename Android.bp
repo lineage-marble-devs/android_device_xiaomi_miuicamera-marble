@@ -23,19 +23,35 @@ android_app_import {
     privileged: true,
 }
 
-genrule {
+java_genrule {
     name: "MiuiCamera_apk",
     srcs: [
         "app/apktool.yml",
         "app/**/*",
+        ":MiuiCameraClasses",
     ],
+    tools: ["d8"],
     tool_files: [
         "tools/apktool.jar",
         "tools/build-app.sh",
     ],
     out: ["MiuiCamera.apk"],
-    cmd: "$(location tools/build-app.sh) $(location tools/apktool.jar) " +
-        "$$(dirname $(location app/apktool.yml)) $(genDir) $(out)",
+    cmd: "$(location tools/build-app.sh) $(location tools/apktool.jar) $(location d8) " +
+        "$$(dirname $(location app/apktool.yml)) $(location :MiuiCameraClasses) " +
+        "$(genDir) $(out)",
+}
+
+java_library {
+    name: "MiuiCameraClasses",
+    srcs: ["java/src/**/*.java"],
+    libs: ["MiuiCameraStubs"],
+    sdk_version: "current",
+}
+
+java_library {
+    name: "MiuiCameraStubs",
+    srcs: ["java/stubs/**/*.java"],
+    sdk_version: "current",
 }
 
 cc_prebuilt_library_shared {

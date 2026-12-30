@@ -7,6 +7,8 @@ every change to it is a commit.
 | Directory | Contents |
 | --- | --- |
 | `app/` | The app, unpacked with the version of apktool in `tools/` |
+| `java/src/` | Our own classes, which the script adds to the app |
+| `java/stubs/` | Declarations of the classes of the app that they use |
 | `lib/`, `odm/` | Libraries and models that the app needs |
 | `shims/` | Symbols that are not in our libgui |
 | `configs/`, `sepolicy/`, `system.prop` | What the system needs for the app |

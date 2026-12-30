@@ -2741,4 +2741,11 @@ UltraRAW格式记录照片的%dbit原始数据，适用于图片后期处理，�
     <string name="widget_camera_lens_none_description">五十毫米默认人像</string>
     <string name="widget_camera_lens_talk_back">相机大师镜头</string>
     <string name="yesterday">昨天</string>
+    <string name="qr_code_call">拨打 %s</string>
+    <string name="qr_code_contact">添加联系人 %s</string>
+    <string name="qr_code_event">添加日程 %s</string>
+    <string name="qr_code_link">打开 %s</string>
+    <string name="qr_code_message">发消息给 %s</string>
+    <string name="qr_code_wifi">连接 %s</string>
+    <string name="qr_code_wifi_setup">为其他设备设置 WLAN</string>
 </resources>

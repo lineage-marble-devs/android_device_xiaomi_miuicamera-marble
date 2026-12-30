@@ -3375,4 +3375,11 @@ to record and edit videos on the go"</string>
     <string name="widget_camera_lens_none_description">A fifty-millimeter lense for portraits</string>
     <string name="widget_camera_lens_talk_back">Master‑lens system</string>
     <string name="yesterday">Yesterday</string>
+    <string name="qr_code_call">Call %s</string>
+    <string name="qr_code_contact">Add contact %s</string>
+    <string name="qr_code_event">Add event %s</string>
+    <string name="qr_code_link">Open %s</string>
+    <string name="qr_code_message">Message %s</string>
+    <string name="qr_code_wifi">Connect to %s</string>
+    <string name="qr_code_wifi_setup">Set up Wi‑Fi on another device</string>
 </resources>
