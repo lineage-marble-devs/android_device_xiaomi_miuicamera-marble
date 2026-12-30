@@ -79,7 +79,7 @@
 
     const-string/jumbo v2, "sounds/sound_shuter_delay_bee.ogg"
 
-    const-string v3, "/system/media/audio/ui/NumberPickerValueChange.ogg"
+    const-string v3, "sounds/number_picker_value_change.ogg"
 
     const-string/jumbo v4, "sounds/audio_capture.ogg"
 
