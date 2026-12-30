@@ -77,7 +77,7 @@
     invoke-static {p1, p0}, Lkotlin/jvm/internal/l0;->p(Ljava/lang/Object;Ljava/lang/String;)V
 
     :try_start_0
-    invoke-static {p1}, Ljava/net/InetAddress;->getAllByName(Ljava/lang/String;)[Ljava/net/InetAddress;
+    invoke-static {p1}, Lcom/android/camera/NoNetwork;->getAllByName(Ljava/lang/String;)[Ljava/net/InetAddress;
 
     move-result-object p0
 

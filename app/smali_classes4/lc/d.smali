@@ -127,7 +127,7 @@
 
     invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {v1}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object p0
 

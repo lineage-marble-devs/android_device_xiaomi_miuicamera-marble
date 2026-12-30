@@ -142,7 +142,7 @@
 
     invoke-direct {v3, p3}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v3}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {v3}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object p3
 
@@ -498,7 +498,7 @@
 
     invoke-direct {v4, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v4}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {v4}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object v4
 
@@ -1228,7 +1228,7 @@
 
     invoke-direct {v4, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v4}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {v4}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object v4
 

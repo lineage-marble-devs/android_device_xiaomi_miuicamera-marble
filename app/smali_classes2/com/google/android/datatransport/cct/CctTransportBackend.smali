@@ -177,7 +177,7 @@
 
     iget-object v0, p1, Lcom/google/android/datatransport/cct/CctTransportBackend$HttpRequest;->url:Ljava/net/URL;
 
-    invoke-virtual {v0}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {v0}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object v0
 

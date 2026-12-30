@@ -57,7 +57,7 @@
 
     iget-object p0, p0, Lcom/google/mlkit/common/sdkinternal/model/URLWrapper;->zza:Ljava/net/URL;
 
-    invoke-virtual {p0}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {p0}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object p0
 

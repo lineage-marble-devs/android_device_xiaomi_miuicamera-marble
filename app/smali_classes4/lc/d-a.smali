@@ -48,7 +48,7 @@
 
     iget-object p0, p0, Llc/d$a;->a:Ljava/lang/String;
 
-    invoke-static {p0}, Ljava/net/InetAddress;->getAllByName(Ljava/lang/String;)[Ljava/net/InetAddress;
+    invoke-static {p0}, Lcom/android/camera/NoNetwork;->getAllByName(Ljava/lang/String;)[Ljava/net/InetAddress;
 
     move-result-object p0
 

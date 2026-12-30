@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    invoke-virtual {p1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-static {p1}, Lcom/android/camera/NoNetwork;->openConnection(Ljava/net/URL;)Ljava/net/URLConnection;
 
     move-result-object p0
 
