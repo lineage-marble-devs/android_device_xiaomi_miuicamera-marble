@@ -2541,11 +2541,7 @@
 
     sput-boolean v3, Lg1/b;->z:Z
 
-    const-string v3, "ro.miui.notch"
-
-    invoke-static {v3, v2}, Lzd/f;->e(Ljava/lang/String;I)I
-
-    move-result v3
+    const/4 v3, 0x1
 
     if-ne v3, v5, :cond_6
 

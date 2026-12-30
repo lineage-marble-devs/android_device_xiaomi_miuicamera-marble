@@ -1491,62 +1491,13 @@
 .end method
 
 .method public final I0()Z
-    .locals 6
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    const-string p0, "android.os.SystemProperties"
+    const/4 p0, 0x1
 
-    invoke-static {p0}, Lco/k;->c(Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object p0
-
-    sget-object v0, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    const/4 v1, 0x2
-
-    new-array v2, v1, [Ljava/lang/Class;
-
-    const-class v3, Ljava/lang/String;
-
-    const/4 v4, 0x0
-
-    aput-object v3, v2, v4
-
-    const/4 v3, 0x1
-
-    aput-object v0, v2, v3
-
-    new-array v1, v1, [Ljava/lang/Object;
-
-    const-string v5, "ro.miui.notch"
-
-    aput-object v5, v1, v4
-
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v5
-
-    aput-object v5, v1, v3
-
-    const-string v5, "getInt"
-
-    invoke-static {p0, v0, v5, v2, v1}, Lco/k;->b(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/lang/Integer;
-
-    invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
-
-    move-result p0
-
-    if-ne p0, v3, :cond_0
-
-    move v4, v3
-
-    :cond_0
-    return v4
+    return p0
 .end method
 
 .method public final I1(Landroid/view/ViewGroup;)V

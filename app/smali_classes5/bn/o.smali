@@ -87,13 +87,7 @@
 .method public static d()I
     .locals 2
 
-    const-string v0, "ro.miui.ui.version.code"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lmiuix/core/util/SystemProperties;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
+    const/16 v0, 0x330
 
     return v0
 .end method
@@ -346,11 +340,7 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "ro.miui.ui.version.code"
-
-    invoke-static {v0, v1}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
+    const-string v0, "816"
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 

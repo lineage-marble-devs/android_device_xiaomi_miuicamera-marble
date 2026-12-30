@@ -163,11 +163,7 @@
 
     move-result-object v1
 
-    const-string v4, "ro.miui.ui.version.name"
-
-    invoke-static {v4, v1}, Lzd/f;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
+    const-string v1, "V816"
 
     if-eqz v1, :cond_1
 
