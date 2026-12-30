@@ -277,7 +277,7 @@
 .method public J1()I
     .locals 0
 
-    const/4 p0, 0x3
+    const/4 p0, -0x1
 
     return p0
 .end method
@@ -325,7 +325,7 @@
 .method public K4()Z
     .locals 0
 
-    const/4 p0, 0x1
+    const/4 p0, 0x0
 
     return p0
 .end method
@@ -705,7 +705,7 @@
 .method public Y1()I
     .locals 0
 
-    const/4 p0, 0x2
+    const/4 p0, 0x0
 
     return p0
 .end method
@@ -927,7 +927,7 @@
 .method public d6()Z
     .locals 0
 
-    const/4 p0, 0x1
+    const/4 p0, 0x0
 
     return p0
 .end method
@@ -1223,7 +1223,7 @@
 .method public r5()Z
     .locals 0
 
-    const/4 p0, 0x1
+    const/4 p0, 0x0
 
     return p0
 .end method
@@ -1425,11 +1425,7 @@
 .method public x()Ljava/lang/String;
     .locals 0
 
-    const-string p0, "\ub8e7\ub8e1\ub8e6\ub8f6\ub8a9\ub8a7\ub8a3\ub8a3\ub8a3\ub8eb\ub8a0\ub8a3\ub8a3\ub8a3"
-
-    invoke-static {p0}, Lsb/e;->a(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
+    const-string p0, ""
 
     return-object p0
 .end method
