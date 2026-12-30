@@ -184,8 +184,8 @@
     },
     {
       "splitName": "panorama",
-      "url": "https://cdn.cnbj1.fds.api.mi-img.com/plugin-apk/release/panorama/8.2.1@12/panorama-6f35398f5bd58b7d5d99f2ac66e765f7-20230330100107652.apk",
-      "builtIn": false,
+      "url": "assets://panorama.zip",
+      "builtIn": true,
       "onDemand": true,
       "size": 18088093,
       "version": "8.2.1@12",

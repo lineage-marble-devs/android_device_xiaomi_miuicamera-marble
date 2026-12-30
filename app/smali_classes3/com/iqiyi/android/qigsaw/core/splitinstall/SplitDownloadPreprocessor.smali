@@ -289,13 +289,13 @@
 
     move-result-object v6
 
-    invoke-virtual {p2}, Ljava/io/File;->setReadOnly()Z
-
     new-instance v7, Ljava/io/FileOutputStream;
 
     invoke-direct {v7, p2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     invoke-static {v6, v7}, Lcom/iqiyi/android/qigsaw/core/common/FileUtil;->copyFile(Ljava/io/InputStream;Ljava/io/OutputStream;)V
+
+    invoke-virtual {p2}, Ljava/io/File;->setReadOnly()Z
 
     iget-object v6, p0, Lcom/iqiyi/android/qigsaw/core/splitinstall/SplitDownloadPreprocessor;->splitApk:Ljava/io/File;
 
