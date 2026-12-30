@@ -1,0 +1,64 @@
+.class public Lt2/c0$d;
+.super Lb6/n1;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lt2/c0;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = "d"
+.end annotation
+
+
+# instance fields
+.field public final synthetic c:Lt2/c0;
+
+
+# direct methods
+.method public constructor <init>(Lt2/c0;Ly5/v4;)V
+    .locals 0
+
+    iput-object p1, p0, Lt2/c0$d;->c:Lt2/c0;
+
+    invoke-direct {p0, p2}, Lb6/n1;-><init>(Ly5/v4;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public c()Z
+    .locals 2
+
+    iget-object v0, p0, Lt2/c0$d;->c:Lt2/c0;
+
+    invoke-static {v0}, Lt2/c0;->Sq(Lt2/c0;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    return v1
+
+    :cond_0
+    invoke-static {}, Lcom/android/camera/v2;->w4()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    return v1
+
+    :cond_1
+    invoke-virtual {p0}, Lb6/n1;->i()Z
+
+    move-result p0
+
+    return p0
+.end method

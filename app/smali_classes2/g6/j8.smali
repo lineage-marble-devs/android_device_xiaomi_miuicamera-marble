@@ -1,0 +1,36 @@
+.class public final synthetic Lg6/j8;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/util/function/Consumer;
+
+
+# instance fields
+.field public final synthetic a:Ld7/z;
+
+
+# direct methods
+.method public synthetic constructor <init>(Ld7/z;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lg6/j8;->a:Ld7/z;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final accept(Ljava/lang/Object;)V
+    .locals 0
+
+    iget-object p0, p0, Lg6/j8;->a:Ld7/z;
+
+    check-cast p1, Lg7/j;
+
+    invoke-static {p0, p1}, Lg6/h9;->y0(Ld7/z;Lg7/j;)V
+
+    return-void
+.end method

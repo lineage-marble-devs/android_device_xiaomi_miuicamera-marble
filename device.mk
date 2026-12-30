@@ -4,8 +4,18 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from the proprietary version
-$(call inherit-product, vendor/xiaomi/miuicamera-marble/miuicamera-marble-vendor.mk)
+# Camera
+PRODUCT_PACKAGES += \
+    MiuiCamera \
+    libcamera_algoup_jni.xiaomi \
+    libcamera_mianode_jni.xiaomi \
+    libmicampostproc_client \
+    vendor.xiaomi.hardware.campostproc@1.0_system
+
+# Models
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/odm/xmi_slmt_4x_1080p.dlc:$(TARGET_COPY_OUT_ODM)/etc/camera/xmi_slmt_4x_1080p.dlc \
+    $(LOCAL_PATH)/odm/xmi_slmt_4x_720p.dlc:$(TARGET_COPY_OUT_ODM)/etc/camera/xmi_slmt_4x_720p.dlc
 
 # Public libraries
 PRODUCT_COPY_FILES += \

@@ -1,0 +1,56 @@
+.class public Li8/a$c;
+.super Landroid/animation/AnimatorListenerAdapter;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Li8/a;->Z()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Li8/a;
+
+
+# direct methods
+.method public constructor <init>(Li8/a;)V
+    .locals 0
+
+    iput-object p1, p0, Li8/a$c;->a:Li8/a;
+
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onAnimationCancel(Landroid/animation/Animator;)V
+    .locals 0
+
+    iget-object p0, p0, Li8/a$c;->a:Li8/a;
+
+    const/4 p1, 0x0
+
+    invoke-static {p0, p1}, Li8/a;->c(Li8/a;Landroid/animation/ValueAnimator;)Landroid/animation/ValueAnimator;
+
+    return-void
+.end method
+
+.method public onAnimationEnd(Landroid/animation/Animator;)V
+    .locals 0
+
+    iget-object p0, p0, Li8/a$c;->a:Li8/a;
+
+    const/4 p1, 0x0
+
+    invoke-static {p0, p1}, Li8/a;->c(Li8/a;Landroid/animation/ValueAnimator;)Landroid/animation/ValueAnimator;
+
+    return-void
+.end method

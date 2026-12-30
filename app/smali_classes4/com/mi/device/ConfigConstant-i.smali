@@ -1,0 +1,25 @@
+.class public interface abstract annotation L䂦䂪䂨䃫䂨䂬䃫䂡䂠䂳䂬䂦䂠䃫䂆䂪䂫䂣䂬䂢䂆䂪䂫䂶䂱䂤䂫䂱$i;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = L䂦䂪䂨䃫䂨䂬䃫䂡䂠䂳䂬䂦䂠䃫䂆䂪䂫䂣䂬䂢䂆䂪䂫䂶䂱䂤䂫䂱;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x2609
+    name = "i"
+.end annotation
+
+
+# static fields
+.field public static final R0:I = -0x1
+
+.field public static final S0:I = 0xb1
+
+.field public static final T0:I = 0xb2

@@ -1,0 +1,40 @@
+.class public final synthetic Lod/z;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Lod/t0;
+
+.field public final synthetic b:Ljava/lang/String;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lod/t0;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lod/z;->a:Lod/t0;
+
+    iput-object p2, p0, Lod/z;->b:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    iget-object v0, p0, Lod/z;->a:Lod/t0;
+
+    iget-object p0, p0, Lod/z;->b:Ljava/lang/String;
+
+    invoke-static {v0, p0}, Lod/t0;->b(Lod/t0;Ljava/lang/String;)V
+
+    return-void
+.end method
