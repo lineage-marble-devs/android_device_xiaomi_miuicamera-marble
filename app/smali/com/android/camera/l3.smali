@@ -370,6 +370,51 @@
 .end method
 
 
+.method public static onGalleryOpened(Lcom/android/camera/ActivityBase;)V
+    .locals 2
+
+    const/4 v1, 0x0
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Lcom/android/camera/ActivityBase;->Ej(I)V
+
+    invoke-virtual {p0}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isInMultiWindowMode()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    invoke-virtual {p0}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ly5/v4;->w4()Lz5/l;
+
+    move-result-object v0
+
+    invoke-interface {v0, v1}, Lz5/l;->X(Z)V
+
+    :cond_1
+    invoke-virtual {p0}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ly5/v4;->T()I
+
+    move-result v0
+
+    invoke-static {v0}, Ls7/a;->q1(I)V
+    :cond_2
+    return-void
+.end method
+
 # virtual methods
 .method public final A(Lcom/android/camera/Camera;Lcom/android/camera/m5;Landroid/net/Uri;)Z
     .locals 5
@@ -513,276 +558,6 @@
     return v0
 .end method
 
-.method public final c(Lcom/android/camera/Camera;Landroid/content/Intent;)V
-    .locals 2
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lmb/b;->c()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    invoke-virtual {p0}, Lcom/android/camera/l3;->o()Lcom/android/camera/p2;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/android/camera/p2;->d()F
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    cmpl-float v0, v0, v1
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {p0}, Lcom/android/camera/l3;->o()Lcom/android/camera/p2;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lcom/android/camera/p2;->d()F
-
-    move-result p0
-
-    const-string p1, "camera-brightness-auto"
-
-    invoke-virtual {p2, p1, p0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;F)Landroid/content/Intent;
-
-    goto :goto_0
-
-    :cond_0
-    invoke-static {}, Ln0/a;->e()Ln0/a;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ln0/a;->c()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1
-
-    const/4 p0, -0x1
-
-    invoke-virtual {p1, p0}, Lcom/android/camera/ActivityBase;->Bj(I)V
-
-    :cond_1
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->si()I
-
-    move-result p0
-
-    const-string v0, "camera-brightness-manual"
-
-    invoke-virtual {p2, v0, p0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
-
-    const-string p0, "camera-brightness"
-
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->si()I
-
-    move-result p1
-
-    invoke-virtual {p2, p0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
-
-    :cond_2
-    :goto_0
-    return-void
-.end method
-
-.method public final d(Lcom/android/camera/m5;Landroid/content/Intent;)V
-    .locals 5
-
-    invoke-virtual {p1}, Lcom/android/camera/m5;->F()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    invoke-virtual {p1}, Lcom/android/camera/m5;->r()I
-
-    move-result p0
-
-    const/16 v0, 0x12c
-
-    if-gtz p0, :cond_0
-
-    move p0, v0
-
-    goto :goto_0
-
-    :cond_0
-    invoke-virtual {p1}, Lcom/android/camera/m5;->r()I
-
-    move-result p0
-
-    :goto_0
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "gotoGallery: gifWidth: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    new-array v3, v2, [Ljava/lang/Object;
-
-    const-string v4, "GalleryHelper"
-
-    invoke-static {v4, v1, v3}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    invoke-virtual {p1}, Lcom/android/camera/m5;->q()I
-
-    move-result v1
-
-    if-gtz v1, :cond_1
-
-    goto :goto_1
-
-    :cond_1
-    invoke-virtual {p1}, Lcom/android/camera/m5;->q()I
-
-    move-result v0
-
-    :goto_1
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "gotoGallery: gifHeight: "
-
-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    new-array v1, v2, [Ljava/lang/Object;
-
-    invoke-static {v4, p1, v1}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    const-string p1, "photo_width"
-
-    invoke-virtual {p2, p1, p0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
-
-    const-string p0, "photo_height"
-
-    invoke-virtual {p2, p0, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
-
-    const-string p0, "photo_mime_type"
-
-    const-string p1, "image/gif"
-
-    invoke-virtual {p2, p0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    :cond_2
-    return-void
-.end method
-
-.method public final e(Lcom/android/camera/Camera;Landroid/content/Intent;)V
-    .locals 1
-
-    invoke-static {}, Lcom/android/camera/a6;->O4()Z
-
-    move-result p0
-
-    const/4 v0, 0x1
-
-    if-eqz p0, :cond_1
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->D2()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    const-string p0, "com.google.android.apps.photos.api.secure_mode"
-
-    invoke-virtual {p2, p0, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    goto :goto_0
-
-    :cond_0
-    invoke-static {p2, v0}, Lcom/android/camera/s2;->b0(Landroid/content/Intent;Z)V
-
-    :cond_1
-    :goto_0
-    invoke-virtual {p1}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object p0
-
-    const-string p1, "com.miui.gallery"
-
-    invoke-static {p0, p1}, Lcom/android/camera/a6;->x2(Landroid/content/Context;Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    const-string/jumbo p0, "skip_interception"
-
-    invoke-virtual {p2, p0, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    :cond_2
-    return-void
-.end method
-
-.method public final f(Lcom/android/camera/Camera;Landroid/content/Intent;)V
-    .locals 1
-
-    iget-object v0, p1, Lcom/android/camera/ActivityBase;->t:Ljava/util/ArrayList;
-
-    if-eqz v0, :cond_1
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lmb/b;->D2()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    iget-object p1, p1, Lcom/android/camera/ActivityBase;->t:Ljava/util/ArrayList;
-
-    invoke-virtual {p0, p1}, Lcom/android/camera/l3;->p(Ljava/util/ArrayList;)[J
-
-    move-result-object p0
-
-    const-string p1, "com.google.android.apps.photos.api.secure_mode_ids"
-
-    invoke-virtual {p2, p1, p0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;[J)Landroid/content/Intent;
-
-    goto :goto_0
-
-    :cond_0
-    const-string p0, "SecureUri"
-
-    iget-object p1, p1, Lcom/android/camera/ActivityBase;->t:Ljava/util/ArrayList;
-
-    invoke-virtual {p2, p0, p1}, Landroid/content/Intent;->putParcelableArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
-
-    :cond_1
-    :goto_0
-    return-void
-.end method
-
 .method public g(J)V
     .locals 2
 
@@ -869,112 +644,6 @@
     return p0
 .end method
 
-.method public final i(Lcom/android/camera/Camera;Lcom/android/camera/m5;Landroid/net/Uri;)Landroid/content/Intent;
-    .locals 3
-
-    invoke-virtual {p0, p1, p3}, Lcom/android/camera/l3;->n(Lcom/android/camera/Camera;Landroid/net/Uri;)Landroid/content/Intent;
-
-    move-result-object p3
-
-    invoke-virtual {p0, p1, p3}, Lcom/android/camera/l3;->c(Lcom/android/camera/Camera;Landroid/content/Intent;)V
-
-    invoke-virtual {p0, p1, p3}, Lcom/android/camera/l3;->e(Lcom/android/camera/Camera;Landroid/content/Intent;)V
-
-    if-eqz p2, :cond_0
-
-    invoke-virtual {p0, p2, p3}, Lcom/android/camera/l3;->d(Lcom/android/camera/m5;Landroid/content/Intent;)V
-
-    :cond_0
-    invoke-virtual {p0, p1, p3}, Lcom/android/camera/l3;->f(Lcom/android/camera/Camera;Landroid/content/Intent;)V
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->e7()Z
-
-    move-result p0
-
-    const/4 v0, 0x0
-
-    if-eqz p0, :cond_1
-
-    const-string/jumbo p0, "using_deputy_screen"
-
-    invoke-virtual {p3, p0, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    :cond_1
-    if-eqz p2, :cond_2
-
-    const-string p0, "extra_file_length"
-
-    invoke-virtual {p2}, Lcom/android/camera/m5;->p()J
-
-    move-result-wide v1
-
-    invoke-virtual {p3, p0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
-
-    new-instance p0, Ljava/lang/StringBuilder;
-
-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "gotoGallery: fileSize = "
-
-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Lcom/android/camera/m5;->p()J
-
-    move-result-wide v1
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v1, "@"
-
-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Ljava/lang/Object;->hashCode()I
-
-    move-result p2
-
-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    new-array p2, v0, [Ljava/lang/Object;
-
-    const-string v0, "GalleryHelper"
-
-    invoke-static {v0, p0, p2}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    :cond_2
-    const-string p0, "device_orientation"
-
-    iget p1, p1, Lcom/android/camera/ActivityBase;->m:I
-
-    invoke-virtual {p3, p0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->T2()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_3
-
-    const-string p0, "camera_disable_window_anim"
-
-    const/4 p1, 0x1
-
-    invoke-virtual {p3, p0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    :cond_3
-    return-object p3
-.end method
-
 .method public final j()V
     .locals 1
 
@@ -1027,236 +696,6 @@
     return-void
 .end method
 
-.method public final m(Lcom/android/camera/Camera;)V
-    .locals 1
-
-    sget-boolean p0, Lcom/android/camera/a6;->u0:Z
-
-    if-nez p0, :cond_0
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->D2()Z
-
-    move-result p0
-
-    if-nez p0, :cond_0
-
-    :try_start_0
-    new-instance p0, Landroid/content/Intent;
-
-    const-string v0, "android.intent.action.MAIN"
-
-    invoke-direct {p0, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    const-string v0, "com.miui.gallery"
-
-    invoke-virtual {p0, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    invoke-virtual {p1, p0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->ri()Z
-    :try_end_0
-    .catch Landroid/content/ActivityNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    const/4 p0, 0x0
-
-    new-array p0, p0, [Ljava/lang/Object;
-
-    const-string p1, "GalleryHelper"
-
-    const-string v0, "gotoGallery: no gallery"
-
-    invoke-static {p1, v0, p0}, Lcom/android/camera/log/Log;->e(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    :cond_0
-    :goto_0
-    return-void
-.end method
-
-.method public final n(Lcom/android/camera/Camera;Landroid/net/Uri;)Landroid/content/Intent;
-    .locals 2
-
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->D2()Z
-
-    move-result p0
-
-    const-string v0, "com.android.camera.action.REVIEW"
-
-    if-eqz p0, :cond_0
-
-    new-instance p0, Landroid/content/Intent;
-
-    invoke-direct {p0, v0, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    const-string p1, "com.google.android.apps.photos"
-
-    invoke-virtual {p0, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    goto :goto_1
-
-    :cond_0
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->C2()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1
-
-    new-instance p0, Landroid/content/Intent;
-
-    invoke-direct {p0, v0, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    const-string p1, "com.google.android.apps.photosgo"
-
-    invoke-virtual {p0, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    goto :goto_1
-
-    :cond_1
-    invoke-virtual {p1}, Landroid/app/Activity;->isInMultiWindowMode()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    new-instance p0, Landroid/content/Intent;
-
-    const-string p1, "com.android.camera.action.SPILIT_SCREEN_REVIEW"
-
-    invoke-direct {p0, p1, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    const p1, 0x10009000
-
-    invoke-virtual {p0, p1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
-
-    goto :goto_0
-
-    :cond_2
-    const/4 p0, 0x0
-
-    new-array p0, p0, [Ljava/lang/Object;
-
-    const-string p1, "GalleryHelper"
-
-    const-string v1, "gotoGallery: com.android.camera.action.REVIEW"
-
-    invoke-static {p1, v1, p0}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    new-instance p0, Landroid/content/Intent;
-
-    invoke-direct {p0, v0, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    :goto_0
-    const-string p1, "com.miui.gallery"
-
-    invoke-virtual {p0, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string p1, "from_MiuiCamera"
-
-    const/4 p2, 0x1
-
-    invoke-virtual {p0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    :goto_1
-    return-object p0
-.end method
-
-.method public final o()Lcom/android/camera/p2;
-    .locals 0
-
-    invoke-static {}, Lcom/android/camera/p2;->e()Lcom/android/camera/p2;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final p(Ljava/util/ArrayList;)[J
-    .locals 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/ArrayList<",
-            "Landroid/net/Uri;",
-            ">;)[J"
-        }
-    .end annotation
-
-    .annotation build Lp5/d;
-        ignore = false
-        key = "isAndroidOne"
-        type = 0x0
-    .end annotation
-
-    const/4 p0, 0x0
-
-    if-eqz p1, :cond_2
-
-    invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    goto :goto_1
-
-    :cond_0
-    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    new-array v0, v0, [J
-
-    invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object p1
-
-    :goto_0
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/net/Uri;
-
-    invoke-static {v1}, Landroid/content/ContentUris;->parseId(Landroid/net/Uri;)J
-
-    move-result-wide v1
-
-    aput-wide v1, v0, p0
-
-    add-int/lit8 p0, p0, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    return-object v0
-
-    :cond_2
-    :goto_1
-    new-array p0, p0, [J
-
-    return-object p0
-.end method
-
 .method public q(Z)V
     .locals 2
 
@@ -1296,7 +735,9 @@
     :cond_1
     if-nez p1, :cond_2
 
-    invoke-virtual {p0, v0}, Lcom/android/camera/l3;->m(Lcom/android/camera/Camera;)V
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lorg/lineageos/camera/Gallery;->open(Lcom/android/camera/ActivityBase;Landroid/net/Uri;)V
 
     :cond_2
     :goto_0
@@ -1370,50 +811,7 @@
 
     invoke-virtual {p0, p1}, Lcom/android/camera/l3;->w(Lcom/android/camera/Camera;)V
 
-    const/4 v2, 0x0
-
-    invoke-virtual {p0, p1, v2, p2}, Lcom/android/camera/l3;->i(Lcom/android/camera/Camera;Lcom/android/camera/m5;Landroid/net/Uri;)Landroid/content/Intent;
-
-    move-result-object p0
-
-    invoke-virtual {p1, p0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    const/4 p0, 0x1
-
-    invoke-virtual {p1, p0}, Lcom/android/camera/ActivityBase;->Ej(I)V
-
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_2
-
-    invoke-virtual {p1}, Landroid/app/Activity;->isInMultiWindowMode()Z
-
-    move-result p0
-
-    if-nez p0, :cond_1
-
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ly5/v4;->w4()Lz5/l;
-
-    move-result-object p0
-
-    invoke-interface {p0, v1}, Lz5/l;->X(Z)V
-
-    :cond_1
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ly5/v4;->T()I
-
-    move-result p0
-
-    invoke-static {p0}, Ls7/a;->q1(I)V
+    invoke-static {p1, p2}, Lorg/lineageos/camera/Gallery;->open(Lcom/android/camera/ActivityBase;Landroid/net/Uri;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -1440,7 +838,6 @@
 
     invoke-static {v0, p0, p1}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
 
-    :cond_2
     :goto_0
     return-void
 
@@ -1470,140 +867,6 @@
 
     invoke-static {v0, p0, p1}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
 
-    return-void
-.end method
-
-.method public final s(Ljava/lang/Exception;Landroid/net/Uri;Lcom/android/camera/Camera;Lcom/android/camera/m5;)V
-    .locals 2
-    .annotation build Lp5/c;
-    .end annotation
-
-    const-string p0, "review activity not found!"
-
-    const-string v0, "GalleryHelper"
-
-    invoke-static {v0, p0, p1}, Lcom/android/camera/log/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    :try_start_0
-    new-instance p0, Landroid/content/Intent;
-
-    const-string p1, "android.intent.action.VIEW"
-
-    invoke-direct {p0, p1, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    invoke-virtual {p4}, Lcom/android/camera/m5;->s()Z
-
-    move-result p1
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    const-string v1, "com.miui.mediaviewer"
-
-    if-eqz p1, :cond_1
-
-    :try_start_1
-    invoke-static {}, Lmb/b;->q2()Lmb/b;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lmb/b;->A3()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    new-instance p0, Landroid/content/Intent;
-
-    const-string p1, "com.miui.mediaviewer.LITE_VIDEO_PLAY"
-
-    invoke-direct {p0, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    goto :goto_0
-
-    :cond_0
-    new-instance p0, Landroid/content/Intent;
-
-    const-string p1, "com.miui.mediaviewer.VIDEO_PLAY"
-
-    invoke-direct {p0, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    :goto_0
-    invoke-virtual {p0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string/jumbo p1, "video/*"
-
-    invoke-virtual {p0, p2, p1}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string p1, "request_from"
-
-    const-string v1, "com.android.camera"
-
-    invoke-virtual {p0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string/jumbo p1, "title"
-
-    invoke-virtual {p4}, Lcom/android/camera/m5;->C()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {p0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string/jumbo p1, "subtitle"
-
-    invoke-virtual {p4}, Lcom/android/camera/m5;->B()Ljava/lang/String;
-
-    move-result-object p4
-
-    invoke-virtual {p0, p1, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    goto :goto_1
-
-    :cond_1
-    invoke-virtual {p0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string p1, "image/*"
-
-    invoke-virtual {p0, p2, p1}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
-
-    :goto_1
-    const-string p1, "StartActivityWhenLocked"
-
-    invoke-static {}, Lcom/android/camera/a6;->O4()Z
-
-    move-result p4
-
-    invoke-virtual {p0, p1, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    const/4 p1, 0x1
-
-    invoke-virtual {p0, p1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
-
-    invoke-virtual {p3, p0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-
-    goto :goto_2
-
-    :catch_0
-    move-exception p0
-
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string p3, "review image fail. uri="
-
-    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {v0, p1, p0}, Lcom/android/camera/log/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    :goto_2
     return-void
 .end method
 
@@ -2022,48 +1285,7 @@
 
     invoke-static {p1, v0}, Lcom/android/camera/l3;->l(Lcom/android/camera/Camera;Landroid/net/Uri;)V
 
-    invoke-virtual {p0, p1, p2, v0}, Lcom/android/camera/l3;->i(Lcom/android/camera/Camera;Lcom/android/camera/m5;Landroid/net/Uri;)Landroid/content/Intent;
-
-    move-result-object v1
-
-    invoke-virtual {p1, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    const/4 v1, 0x1
-
-    invoke-virtual {p1, v1}, Lcom/android/camera/ActivityBase;->Ej(I)V
-
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_2
-
-    invoke-virtual {p1}, Landroid/app/Activity;->isInMultiWindowMode()Z
-
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ly5/v4;->w4()Lz5/l;
-
-    move-result-object v1
-
-    invoke-interface {v1, v3}, Lz5/l;->X(Z)V
-
-    :cond_1
-    invoke-virtual {p1}, Lcom/android/camera/ActivityBase;->A2()Ly5/v4;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ly5/v4;->T()I
-
-    move-result v1
-
-    invoke-static {v1}, Ls7/a;->q1(I)V
+    invoke-static {p1, v0}, Lorg/lineageos/camera/Gallery;->open(Lcom/android/camera/ActivityBase;Landroid/net/Uri;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -2072,9 +1294,12 @@
     :catch_0
     move-exception v1
 
-    invoke-virtual {p0, v1, v0, p1, p2}, Lcom/android/camera/l3;->s(Ljava/lang/Exception;Landroid/net/Uri;Lcom/android/camera/Camera;Lcom/android/camera/m5;)V
+    const-string v0, "GalleryHelper"
 
-    :cond_2
+    const-string v2, "Could not open gallery"
+
+    invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
     :goto_0
     return-void
 .end method
